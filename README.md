@@ -8,6 +8,32 @@ An MCP server that exposes [JobSpy](https://github.com/speedyapply/JobSpy) job s
 uv sync
 ```
 
+Or with pip:
+
+```bash
+pip install -e .
+```
+
+## Development & Testing
+
+Use the MCP Inspector to test the server interactively in your browser:
+
+```bash
+uv run mcp dev main.py
+```
+
+This opens a web UI at `http://localhost:6274` where you can:
+
+- Browse available tools
+- Send test requests to `search_jobs` with different parameters
+- Inspect the JSON responses
+
+You can also run the server directly via stdio:
+
+```bash
+python main.py
+```
+
 ## Claude Desktop Setup
 
 Add this to `~/Library/Application Support/Claude/claude_desktop_config.json`:
@@ -16,11 +42,11 @@ Add this to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 {
   "mcpServers": {
     "jobspy": {
-      "command": "~/.local/bin/uv",
+      "command": "/absolute/path/to/uv",
       "args": [
         "run",
         "--directory",
-        "~/Projects/mcp-servers/jobspy-mcp-server",
+        "/absolute/path/to/mcp-servers/jobspy-mcp-server",
         "jobspy-mcp-server"
       ]
     }
@@ -28,7 +54,9 @@ Add this to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 }
 ```
 
-Restart Claude Desktop after saving. The `jobspy` server will appear in your MCP tools.
+> **Note:** Claude Desktop does not expand `~` — use absolute paths. Run `which uv` and `pwd` to get yours.
+
+Restart Claude Desktop after saving. The **jobspy** server will appear in your MCP tools.
 
 ## Tool: `search_jobs`
 
@@ -56,3 +84,4 @@ Restart Claude Desktop after saving. The `jobspy` server will appear in your MCP
 - Scraping can take 10–30 seconds depending on the number of sites and results
 - LinkedIn rate-limits aggressively; use `linkedin_fetch_description=false` (default) to stay faster
 - For heavy usage, pass proxies via a code wrapper or extend the server with a `proxies` parameter
+
